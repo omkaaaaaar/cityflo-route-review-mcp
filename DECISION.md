@@ -85,7 +85,7 @@ Ranked by **% valid trips late by >5 min** (desc), tie-break **median lateness**
 ### 4) REC-114 schedule_v2 application
 - **Rule:** For routes present in `schedule_v2.csv`, use `revised_runtime_min` when `scheduled_departure` date >= `effective_date`; otherwise use export `scheduled_runtime_min`. For routes not in schedule_v2, use export runtime. Record schedule source per trip.
 - **Case it breaks on:** **R-14** (schedule_v2: 53 min from 2026-08-05, note “reconciliation per REC-114”) — post-effective trips move from mean +7.93/+8.0 median (export) to +0.16/+0.0 (revised). **R-27** (45 min from 2026-08-05, note “no change”) becomes worse post-effective (mean +4.32/+6.0 median vs +2.25/+2.0 on export) and lands worst-2.
-- **Cost, and who pays:** Not applying REC-114 would overstate R-14 lateness (depot head penalized unfairly; Priya’s numbers won’t match review). Applying R-27 v2 as written increases R-27 lateness exposure (depot head pays), but matches the signed-off reconciliation table.
+- **Cost, and who pays:** Not applying REC-114 would overstate R-14 lateness (depot head penalized unfairly; Priya’s numbers won’t match review). Applying R-27 v2 as written increases R-27 lateness exposure (depot head pays), but matches the supplied schedule_v2 table as given.
 - **What would change my mind:** If Ops confirms “no change” for R-27 means “ignore v2 row/use export”, re-run R-27 with export runtime; if REC-114 effective_date is meant to apply pre-2026-08-05 too, re-run with all-week revised runtime.
 
 ### 5) Wednesday incident handling (ops log not joined)
